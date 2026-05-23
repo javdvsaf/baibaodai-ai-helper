@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>百宝袋 | 排忧解难</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="phone-shell">
+      <section class="screen auth-screen" id="authScreen">
+        <div class="brand">
+          <span class="brand-mark">百</span>
+          <div>
+            <h1>百宝袋</h1>
+            <p>用大白话把烦心事拆开看</p>
+          </div>
+        </div>
+
+        <form class="panel auth-panel" id="loginForm">
+          <label for="loginName">登录名</label>
+          <input id="loginName" name="loginName" autocomplete="name" placeholder="可不填，直接体验" />
+          <button type="submit">进入 / 新用户建档</button>
+          <p class="hint">可直接点进入体验。正式使用时填登录名，本版本档案和记录只保存在这台设备的浏览器里。</p>
+        </form>
+
+        <section class="static-preview" id="staticPreview">
+          <div class="preview-note">
+            <strong>内置浏览器如果点不动，看这里</strong>
+            <p>下面是进入后的真实界面预览。换到 Safari/Chrome 或用本地服务打开时，可以正常点击体验完整流程。</p>
+          </div>
+
+          <div class="preview-panel">
+            <h2>1. 新用户建档</h2>
+            <div class="preview-field">国家/地区：中国</div>
+            <div class="preview-field">年龄：28</div>
+            <div class="preview-field">工作情况：上班族</div>
+            <button type="button">保存并提问</button>
+          </div>
+
+          <div class="preview-panel">
+            <h2>2. 问题界面</h2>
+            <textarea rows="4" readonly>我最近工作压力很大，不知道要不要辞职，心里很烦。</textarea>
+            <button type="button">开始分析</button>
+          </div>
+
+          <div class="preview-panel">
+            <h2>3. 分析结果</h2>
+            <p><strong>【是什么】</strong>先看这件事会不会影响吃饭、收入、身体和基本安全。</p>
+            <p><strong>【为什么】</strong>焦虑时人容易把所有问题混在一起，先看安全、钱、身体，再看关系和未来选择。</p>
+            <p><strong>【怎么做】</strong>先保底，再沟通，再做决定。今天只完成一个小动作。</p>
+            <button type="button">复制答案</button>
+          </div>
+
+          <div class="preview-panel">
+            <h2>4. 可选评分</h2>
+            <div class="preview-score">1 2 3 4 5</div>
+            <textarea rows="3" readonly>为什么给这个分？可选</textarea>
+            <button type="button">提交评分</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen profile-screen hidden" id="profileScreen">
+        <header class="topbar">
+          <button class="icon-button" id="backToLogin" type="button" aria-label="返回登录">‹</button>
+          <div>
+            <strong>建立档案</strong>
+            <span>至少填写 3 项</span>
+          </div>
+        </header>
+
+        <form class="profile-form" id="profileForm">
+          <label>
+            国家/地区
+            <input name="country" placeholder="中国、美国、新加坡..." />
+          </label>
+
+          <label>
+            年龄
+            <input name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="例如：28" />
+          </label>
+
+          <label>
+            性别
+            <div class="custom-select" data-name="gender">
+              <input type="hidden" name="gender" />
+              <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">请选择</button>
+              <div class="select-menu" role="listbox">
+                <button type="button" role="option" data-value="男">男</button>
+                <button type="button" role="option" data-value="女">女</button>
+                <button type="button" role="option" data-value="其他/不便说明">其他/不便说明</button>
+              </div>
+            </div>
+          </label>
+
+          <label>
+            家庭情况
+            <div class="custom-select" data-name="family">
+              <input type="hidden" name="family" />
+              <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">请选择</button>
+              <div class="select-menu" role="listbox">
+                <button type="button" role="option" data-value="单身独居">单身独居</button>
+                <button type="button" role="option" data-value="与父母同住">与父母同住</button>
+                <button type="button" role="option" data-value="已婚无孩">已婚无孩</button>
+                <button type="button" role="option" data-value="已婚有孩">已婚有孩</button>
+                <button type="button" role="option" data-value="离异/分居">离异/分居</button>
+                <button type="button" role="option" data-value="其他">其他</button>
+              </div>
+            </div>
+          </label>
+
+          <label>
+            教育情况
+            <div class="custom-select" data-name="education">
+              <input type="hidden" name="education" />
+              <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">请选择</button>
+              <div class="select-menu" role="listbox">
+                <button type="button" role="option" data-value="初中及以下">初中及以下</button>
+                <button type="button" role="option" data-value="高中/中专">高中/中专</button>
+                <button type="button" role="option" data-value="大专">大专</button>
+                <button type="button" role="option" data-value="本科">本科</button>
+                <button type="button" role="option" data-value="研究生及以上">研究生及以上</button>
+              </div>
+            </div>
+          </label>
+
+          <label>
+            工作情况
+            <div class="custom-select" data-name="work">
+              <input type="hidden" name="work" />
+              <button class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">请选择</button>
+              <div class="select-menu" role="listbox">
+                <button type="button" role="option" data-value="学生">学生</button>
+                <button type="button" role="option" data-value="上班族">上班族</button>
+                <button type="button" role="option" data-value="自由职业">自由职业</button>
+                <button type="button" role="option" data-value="创业/个体">创业/个体</button>
+                <button type="button" role="option" data-value="待业/休息中">待业/休息中</button>
+                <button type="button" role="option" data-value="退休">退休</button>
+              </div>
+            </div>
+          </label>
+
+          <label>
+            当前压力来源
+            <textarea name="pressure" rows="3" placeholder="可选：钱、感情、家庭、工作、健康、人际..."></textarea>
+          </label>
+
+          <label>
+            DeepSeek API Key
+            <input name="apiKey" type="password" autocomplete="off" placeholder="每个用户填写自己的 Key" />
+            <span class="field-note">用于调用 AI。只保存在当前浏览器，提交问题时发送给接口转发。</span>
+          </label>
+
+          <div class="form-footer">
+            <p id="profileCount">已填写 0 项</p>
+            <button class="secondary-button" id="demoProfile" type="button">填入示例档案</button>
+            <button type="submit">保存并提问</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="screen app-screen hidden" id="appScreen">
+        <header class="app-header">
+          <div>
+            <span id="welcomeText">你好</span>
+            <h2>今天想解决什么事？</h2>
+          </div>
+          <button class="ghost-button" id="editProfile" type="button">档案</button>
+        </header>
+
+        <div class="principle-strip">
+          <span>先稳住现实</span>
+          <span>再处理关系</span>
+          <span>大白话</span>
+        </div>
+
+        <form class="question-box" id="questionForm">
+          <textarea id="questionInput" rows="7" placeholder="把事情原原本本写下来。比如：我现在很焦虑，不知道要不要辞职..." required></textarea>
+          <button type="submit" id="askButton">开始分析</button>
+        </form>
+
+        <article class="answer-card hidden" id="answerCard">
+          <div class="answer-head">
+            <div>
+              <span id="engineBadge">AI 深度分析</span>
+              <h3>分析结果</h3>
+            </div>
+            <button class="icon-button copy-button" id="copyAnswer" type="button" aria-label="复制答案">⧉</button>
+          </div>
+          <div class="answer-body" id="answerBody"></div>
+        </article>
+
+        <form class="rating-card hidden" id="ratingForm">
+          <h3>给这次回答打分</h3>
+          <div class="stars" role="radiogroup" aria-label="评分">
+            <input id="score1" name="score" type="radio" value="1" />
+            <label for="score1">1</label>
+            <input id="score2" name="score" type="radio" value="2" />
+            <label for="score2">2</label>
+            <input id="score3" name="score" type="radio" value="3" />
+            <label for="score3">3</label>
+            <input id="score4" name="score" type="radio" value="4" />
+            <label for="score4">4</label>
+            <input id="score5" name="score" type="radio" value="5" />
+            <label for="score5">5</label>
+          </div>
+          <textarea name="reason" rows="3" placeholder="为什么给这个分？可选"></textarea>
+          <button type="submit">提交评分</button>
+          <p class="hint" id="ratingHint">评分会保存在本机，后续可接服务器发给管理员。</p>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
